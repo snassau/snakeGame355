@@ -133,6 +133,16 @@ int main()
         snakeX[0] = x; // UPDATE head position
         snakeY[0] = y;
 
+        /* If head hits its own body, game over*/
+        int hitSelf = 0;
+        for (int i = 1; i < snakeLength; i++){
+            if (snakeX[i] == x && snakeY[i] == y){
+                hitSelf = 1;
+            }
+        }
+        if (hitSelf){
+            break;
+        }
         /* If you hit the wall, game over */
         if (x == 0 ||
             x == WIDTH - 1 ||
