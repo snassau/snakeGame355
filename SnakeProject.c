@@ -41,6 +41,10 @@ int main()
     noecho();               // don't echo keys
     keypad(stdscr, TRUE);   // enables KEY_UP, KEY_DOWN, etc.
     curs_set(0);            // hide the cursor
+    start_color();
+    use_default_colors();                 // keeps your terminal's normal background
+    init_pair(1, COLOR_GREEN, -1);        // pair 1: green text
+    init_pair(2, COLOR_RED, -1);          // pair 2: red text
     nodelay(stdscr, TRUE);  // getch() returns ERR instead of waiting
 
     while (1)
@@ -66,7 +70,9 @@ int main()
                     {
                         if (r == snakeY[i] && c == snakeX[i])
                         {
+                            attron(COLOR_PAIR(1)); //turn color for snake on
                             mvaddstr(r, c * 2, "O");
+                            attroff(COLOR_PAIR(1)); //turn off so walls stay default color
                             bodyPart = 1;
                             break;
                         }
@@ -75,11 +81,15 @@ int main()
                     {
                         if (r == y && c == x)
                         {
+                            attron(COLOR_PAIR(1));
                             mvaddstr(r, c * 2, "O");
+                            attroff(COLOR_PAIR(1));
                         }
                         else if ( r == foodY && c == foodX)
                         {
+                            attron(COLOR_PAIR(2));
                             mvaddstr(r, c * 2, "*");
+                            attroff(COLOR_PAIR(2));
                         }
                     }
                 }
