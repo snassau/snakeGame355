@@ -97,11 +97,12 @@ int main()
         refresh(); //nothing appears until this is called
 
         int key;
+        //Prevent the snake from reversing into its OWN body
         while ((key = getch()) != ERR){
-            if (key == 'w' || key == KEY_UP)        direction = 'w';
-            else if (key == 's' || key == KEY_DOWN) direction = 's';
-            else if (key == 'a' || key == KEY_LEFT) direction = 'a';
-            else if (key == 'd' || key == KEY_RIGHT)direction = 'd';
+            if ((key == 'w' || key == KEY_UP) && direction != 's')       direction = 'w';
+            else if ((key == 's' || key == KEY_DOWN) && direction != 'w') direction = 's';
+            else if ((key == 'a' || key == KEY_LEFT) && direction != 'd') direction = 'a';
+            else if ((key == 'd' || key == KEY_RIGHT) && direction != 'a') direction = 'd';
             else if (key == 'q')                    direction = 'q';
         }
 
