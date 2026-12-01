@@ -171,9 +171,25 @@ int main()
             score++; // Here is where the score it counted
 
             snakeLength++;
+
+            int validFood = 0; // Generate FOOD where SNAKE is NOT located
+            while (!validFood){
+                foodX = rand() % (WIDTH - 2) + 1;
+                foodY = rand() % (HEIGHT - 2) + 1;
+                validFood = 1;
+
+                for (int i = 0; i < snakeLength; i++){
+
+                    if (foodX == snakeX[i] && foodY == snakeY[i]){ 
+                        validFood = 0;
+                    }
+                }
+
+                
+            }
             
-            foodX = rand() % (WIDTH - 2) + 1;
-            foodY = rand() % (HEIGHT - 2) + 1;
+            
+            
         }
         
         napms(150); //repalces usleep(150000);
