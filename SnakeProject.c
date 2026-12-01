@@ -23,6 +23,8 @@ int main()
 
     int score = 0; // This is where score is initilized to start at 0
 
+    int paused = 0; // tracks if game is paused 
+
     int snakeLength = 1; // start the snake body with one(head)
 
     int snakeX[100]; //array for the body 
@@ -101,7 +103,7 @@ int main()
             }
         }
 
-        mvprintw(HEIGHT + 1, 0, "Your Score: %d     Length: %d", score, snakeLength);
+        mvprintw(HEIGHT + 1, 0, "Your Score: %d     Length: %d         Press P to PAUSE", score, snakeLength);
         mvprintw(HEIGHT + 3, 0, "Use W(Up) A(Left) S(Down) D(Right) to move, Q to quit");
 
 
@@ -114,11 +116,24 @@ int main()
             else if ((key == 's' || key == KEY_DOWN) && direction != 'w') direction = 's';
             else if ((key == 'a' || key == KEY_LEFT) && direction != 'd') direction = 'a';
             else if ((key == 'd' || key == KEY_RIGHT) && direction != 'a') direction = 'd';
+            else if (key == 'p' || key == 'P'){
+                paused = !paused; 
+            } 
             else if (key == 'q')                    direction = 'q';
         }
 
         if (direction == 'q')
             break;
+
+        if (paused){ // PAUSE GAME display with process. 
+            
+            mvprintw(HEIGHT / 2, 8, "GAME PAUSED");
+            mvprintw(HEIGHT / 2 + 1, 5, "Press P to continue");
+            
+            refresh();
+            napms(100);
+            continue;
+        }
 
         int oldX = x;
         int oldY = y;
