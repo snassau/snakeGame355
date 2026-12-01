@@ -14,6 +14,7 @@ char direction = 'd';
 
 int main()
 {
+    while(1){
     int x = WIDTH / 2;
     int y = HEIGHT / 2;
 
@@ -178,12 +179,27 @@ int main()
         napms(150); //repalces usleep(150000);
     }
 
-    mvprintw(HEIGHT / 2, 5, "GAME OVER! Final Score: %d  (press any key to exit)", score);
+    mvprintw(HEIGHT / 2, 5, "GAME OVER! Final Score: %d", score);
+
+    mvprintw(HEIGHT / 2 + 2, 5, "Press R to play again"); // It ask if it want to keep playing
+
+    mvprintw(HEIGHT / 2 + 3, 5, "Press Q to quit");  // or quit the game. 
+
+    
     refresh();
 
     nodelay(stdscr, FALSE);  // make getch() wait
     flushinp();              // discard leftover movement keypresses
-    getch();                 // wait for a key
+    int choice = getch();    // wait for a key
+
+    if (choice == 'r' || choice == 'R'){
+        endwin();
+        continue;
+    }
+    if (choice == 'q' || choice == 'Q'){
+        break;
+    }
+    }
 
     endwin();
     return 0;
