@@ -33,7 +33,7 @@ int main()
     snakeX[0] = x; //setting each position to 0.
     snakeY[0] = y;
 
-    srand(time(NULL));
+    srand(time(NULL));  // ALLOW food to spawn in random location @ start of each game
 
     foodX = rand() % (WIDTH - 2) + 1;
     foodY = rand() % (HEIGHT - 2) + 1;
@@ -55,12 +55,12 @@ int main()
     mvprintw(HEIGHT / 2 + 1, 5, "Press SPACE to Start");
     mvprintw(HEIGHT / 2 + 2, 7, "Press Q to Quit");
     
-    refresh();
+    refresh(); // Tells ncurses to REDRAW terminal screen to SEE lates change
 
-    nodelay(stdscr, FALSE);
+    nodelay(stdscr, FALSE); // Makes program PAUSE and WAIT until key is PRESSED
     int startKey;
     while(1){
-        startKey = getch();
+        startKey = getch(); // 
         if(startKey == ' ')
             break;
         if (startKey == 'q' || startKey == 'Q'){
@@ -68,14 +68,14 @@ int main()
             return 0;
         }
     }
-    nodelay(stdscr, TRUE);
+    nodelay(stdscr, TRUE); // ALLOWS game to CONTINUE W/OUT waiting for INPUT
 
 
     
 
     while (1)
     {
-        erase();
+        erase(); // clears the screen 
 
         /* Draw  the board on terminal */
         for (int r = 0; r < HEIGHT; r++)
@@ -103,18 +103,18 @@ int main()
                             break;
                         }
                     }
-                    if (!bodyPart)
+                    if (!bodyPart) // CONDITION CHECKS Location on terminal is NOT part of the SNAKEBODY before spawing food/other objects
                     {
                         if (r == y && c == x)
                         {
                             attron(COLOR_PAIR(1));
-                            mvaddstr(r, c * 2, "O");
+                            mvaddstr(r, c * 2, "O");   // DRAW SNAKE HEAD
                             attroff(COLOR_PAIR(1));
                         }
                         else if ( r == foodY && c == foodX)
                         {
                             attron(COLOR_PAIR(2));
-                            mvaddstr(r, c * 2, "*");
+                            mvaddstr(r, c * 2, "*"); // DRAW FOOD
                             attroff(COLOR_PAIR(2));
                         }
                     }
@@ -140,7 +140,7 @@ int main()
             else if ((key == 'a' || key == KEY_LEFT) && direction != 'd') direction = 'a';
             else if ((key == 'd' || key == KEY_RIGHT) && direction != 'a') direction = 'd';
             else if (key == 'p' || key == 'P'){
-                paused = !paused; 
+                paused = !paused; // SWITCHES variable to true and false every time P is pressed to continue or Pause 
             } 
             else if (key == 'q')                    direction = 'q';
         }
@@ -154,7 +154,7 @@ int main()
             mvprintw(HEIGHT / 2 + 1, 5, "Press P to continue");
             
             refresh();
-            napms(100);
+            napms(100); // WAIT 100 MILLISECONDS then checks KEYBOARD 
             continue;
         }
 
