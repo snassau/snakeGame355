@@ -50,6 +50,29 @@ int main()
     init_pair(2, COLOR_RED, -1);          // pair 2: red text
     nodelay(stdscr, TRUE);  // getch() returns ERR instead of waiting
 
+    erase();
+    mvprintw(HEIGHT / 2 - 1, 8, " THE SNAKE GAME");
+    mvprintw(HEIGHT / 2 + 1, 5, "Press SPACE to Start");
+    mvprintw(HEIGHT / 2 + 2, 7, "Press Q to Quit");
+    
+    refresh();
+
+    nodelay(stdscr, FALSE);
+    int startKey;
+    while(1){
+        startKey = getch();
+        if(startKey == ' ')
+            break;
+        if (startKey == 'q' || startKey == 'Q'){
+            endwin();
+            return 0;
+        }
+    }
+    nodelay(stdscr, TRUE);
+
+
+    
+
     while (1)
     {
         erase();
